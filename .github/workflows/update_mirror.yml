@@ -1,0 +1,70 @@
+name: Sync PS5 Nexus Mirrors
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '*/30 * * * *' # Every 30 minutes for fast upstream developer release tracking
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: 'Optional single payload name to sync immediately'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  update-mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Run Catalog Unit Tests
+        run: python3 -m unittest discover -s tests
+
+      - name: Sync Curated Payloads & Build ps5-nexus-mirrors-pack-v1.0.0.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -n "${{ github.event.inputs.payload }}" ]; then
+            python3 update_payloads.py "${{ github.event.inputs.payload }}"
+          else
+            python3 update_payloads.py
+          fi
+
+      - name: Publish to ps5-nexus-mirrors-v1.0.0 Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="ps5-nexus-mirrors-v1.0.0"
+          for OLD_REL in $(gh release list --json tagName -q '.[].tagName'); do
+            if [ "$OLD_REL" != "$TAG" ]; then
+              gh release delete "$OLD_REL" --yes --cleanup-tag || true
+            fi
+          done
+
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "$TAG" --notes "Curated essential PS5 payloads & ps5-nexus-mirrors-pack-v1.0.0.zip."
+          fi
+
+          if [ -d "payloads" ] && [ "$(ls -A payloads)" ]; then
+            echo "Uploading mirrored assets..."
+            gh release upload "$TAG" payloads/* --clobber
+          else
+            echo "No payload assets generated."
+          fi
+
+      - name: Commit & Push Updated Catalog Metadata
+        run: |
+          git config user.name "Edigax"
+          git config user.email "180107585+Edigax@users.noreply.github.com"
+          git add payloads.json payloads_v2.json icons.json README.md download_stats.json
+          git diff --cached --quiet || (git commit -m "chore: sync nexus catalog metadata" && git push)
