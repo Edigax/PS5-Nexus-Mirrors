@@ -40,7 +40,7 @@
 <!-- PAYLOADS_START -->
 | Payload | Version | Description | Last Updated | Source | Download |
 | --- | --- | --- | --- | --- | --- |
-| **ps5upload** | `v13.1.25` | Fast, reliable transfers from your computer to your PS5 (requires PC app) | `2026-12-10` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5upload_v13.1.25.elf) |
+| **ps5upload** | `v13.1.28` | Fast, reliable transfers from your computer to your PS5 (requires PC app) | `2026-12-11` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5upload_v13.1.28.elf) |
 | **onionHEN** | `v1.0.0-beta5` | A homebrew enabler and Toolbox for jailbroken PS5 consoles, built on etaHEN | `2026-12-10` | [Source](https://github.com/aydencharles/onionHEN/releases) | [Download](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/onionHEN_v1.0.0-beta5.elf) |
 | **ps5-web-file-manager** | `v1.16` | A file manager for PS5 with a web UI | `2026-12-09` | [Source](https://github.com/owendswang/ps5-web-file-manager/releases) | [Download](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5-web-file-manager_v1.16.elf) |
 | **kstuff-ng** | `v1.04` | Next-generation kstuff with FPKG support (FW 1.00-13.60) | `2026-12-04` | [Source](https://github.com/EchoStretch/kstuff-ng/releases) | [Download](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/kstuff-ng_v1.04.elf) |
