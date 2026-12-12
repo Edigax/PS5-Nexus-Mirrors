@@ -12,11 +12,16 @@ on:
         required: false
         default: ''
 
+concurrency:
+  group: nexus-mirrors-publish
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
 jobs:
   update-mirror:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -33,9 +38,10 @@ jobs:
       - name: Sync Curated Payloads & Build ps5-nexus-mirrors-pack-v1.0.0.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PAYLOAD_NAME: ${{ inputs.payload }}
         run: |
-          if [ -n "${{ github.event.inputs.payload }}" ]; then
-            python3 update_payloads.py "${{ github.event.inputs.payload }}"
+          if [ -n "$PAYLOAD_NAME" ]; then
+            python3 update_payloads.py "$PAYLOAD_NAME"
           else
             python3 update_payloads.py
           fi
@@ -45,11 +51,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="ps5-nexus-mirrors-v1.0.0"
-          for OLD_REL in $(gh release list --json tagName -q '.[].tagName'); do
-            if [ "$OLD_REL" != "$TAG" ]; then
-              gh release delete "$OLD_REL" --yes --cleanup-tag || true
-            fi
-          done
+          # Preserve previous releases, tags, and older payload assets.
 
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --title "$TAG" --notes "Curated essential PS5 payloads & ps5-nexus-mirrors-pack-v1.0.0.zip."
@@ -64,7 +66,7 @@ jobs:
 
       - name: Commit & Push Updated Catalog Metadata
         run: |
-          git config user.name "Edigax"
-          git config user.email "180107585+Edigax@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add payloads.json payloads_v2.json icons.json README.md download_stats.json
           git diff --cached --quiet || (git commit -m "chore: sync nexus catalog metadata" && git push)
