@@ -54,20 +54,35 @@ def get_latest_release(domain, owner, repo):
         return None
 
 def download_file(url, filename):
-    if not os.path.exists(PAYLOADS_DIR):
-        os.makedirs(PAYLOADS_DIR)
-    
+    """Stage a bounded download; never leave a partial release asset behind."""
+    if not filename or filename in (".", "..") or "/" in filename or "\\" in filename:
+        raise ValueError("Unsafe payload filename")
+    os.makedirs(PAYLOADS_DIR, exist_ok=True)
     filepath = os.path.join(PAYLOADS_DIR, filename)
-    print(f"  Downloading {filename}...")
+    temporary = filepath + ".part"
     try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(req) as response:
-            with open(filepath, 'wb') as f:
-                f.write(response.read())
+        req = urllib.request.Request(url, headers={'User-Agent': 'PS5-Nexus-Mirrors'})
+        with urllib.request.urlopen(req, timeout=60) as response, open(temporary, 'wb') as output:
+            total = 0
+            while True:
+                chunk = response.read(1024 * 1024)
+                if not chunk:
+                    break
+                total += len(chunk)
+                if total > 512 * 1024 * 1024:
+                    raise ValueError("Payload exceeds 512 MiB limit")
+                output.write(chunk)
+        if not total:
+            raise ValueError("Empty payload download")
+        os.replace(temporary, filepath)
         return True
-    except Exception as e:
-        print(f"  Error downloading {filename}: {e}")
+    except Exception as exc:
+        print(f"  Error downloading {filename}: {exc}")
         return False
+    finally:
+        if os.path.exists(temporary):
+            os.remove(temporary)
+
 
 def calculate_checksum(filepath):
     sha256 = hashlib.sha256()
@@ -181,81 +196,30 @@ def get_mirror_assets():
         print(f"Error fetching mirror assets: {e}")
     return set()
 
-def cleanup_and_record_stats():
-    print("\nChecking for stale release assets to record stats and clean up...")
-    owner = "Edigax"
-    repo = "PS5-Nexus-Mirrors"
-    
-    try:
-        payloads = load_catalog()
-        expected_files = {p["filename"] for p in payloads if "filename" in p}
-        expected_files.add(PACK_NAME)
-        
-        cmd = ["gh", "api", f"repos/{owner}/{repo}/releases/tags/ps5-nexus-mirrors-v1.0.0"]
-        result = subprocess.run(cmd, capture_output=True, text=True, check=True)
-        release_info = json.loads(result.stdout)
-        
-        assets = release_info.get("assets", [])
-        
-        # Load existing stats
-        stats = {}
-        if os.path.exists(STATS_FILE):
-            try:
-                with open(STATS_FILE, "r") as f:
-                    stats = json.load(f)
-            except Exception:
-                pass
-                
-        deleted_count = 0
-        stats_updated = False
-        
-        for asset in assets:
-            asset_name = asset["name"]
-            asset_id = asset["id"]
-            download_count = asset.get("download_count", 0)
-            
-            if asset_name not in expected_files:
-                print(f"  Recording stats for stale asset: {asset_name} (Downloads: {download_count})...")
-                stats[asset_name] = {
-                    "download_count": download_count,
-                    "deleted_at": datetime.now().strftime("%Y-%m-%d")
-                }
-                stats_updated = True
-                
-                print(f"  Removing stale asset: {asset_name} (ID: {asset_id})...")
-                del_cmd = ["gh", "api", "-X", "DELETE", f"repos/{owner}/{repo}/releases/assets/{asset_id}"]
-                subprocess.run(del_cmd, check=True)
-                print(f"  Successfully removed {asset_name}.")
-                deleted_count += 1
-                
-        if stats_updated:
-            with open(STATS_FILE, "w") as f:
-                json.dump(stats, f, indent=2)
-                
-        if deleted_count == 0:
-            print("  No stale assets to remove.")
-        else:
-            print(f"  Removed {deleted_count} stale assets and recorded their stats.")
-                
-    except Exception as e:
-        print(f"Error cleaning up release assets: {e}")
-
-
 def build_nexus_pack(payloads):
-    """Build PS5-Nexus-Pack.zip from locally staged essential payload files."""
-    if not os.path.isdir(PAYLOADS_DIR):
-        return
-    by_id = {p.get("id"): p for p in payloads if p.get("filename")}
+    """Publish only a complete starter pack, including unchanged mirrored files."""
+    os.makedirs(PAYLOADS_DIR, exist_ok=True)
+    by_id = {p.get("id"): p for p in payloads}
     bundled = []
     for pid in PACK_CORE_IDS:
         entry = by_id.get(pid)
         if not entry:
-            continue
-        src_path = os.path.join(PAYLOADS_DIR, entry["filename"])
-        if os.path.isfile(src_path):
-            bundled.append((entry, src_path))
-    if not bundled:
-        return
+            raise ValueError(f"Starter pack is missing catalog entry: {pid}")
+        filename = entry.get("filename", "")
+        if not filename or filename in (".", "..") or "/" in filename or "\\" in filename:
+            raise ValueError(f"Unsafe starter-pack filename: {filename!r}")
+        expected = entry.get("checksum", "")
+        if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected):
+            raise ValueError(f"Missing or invalid SHA-256 for {pid}")
+        src_path = os.path.join(PAYLOADS_DIR, filename)
+        if not os.path.isfile(src_path):
+            # Unchanged files are absent on a clean Actions runner. Retrieve the
+            # existing mirror asset, not an unpinned newer upstream release.
+            if not download_file(f"{BASE_URL}/{filename}", filename):
+                raise RuntimeError(f"Cannot complete starter pack: {pid}")
+        if calculate_checksum(src_path) != expected.lower():
+            raise ValueError(f"Starter-pack checksum mismatch: {pid}")
+        bundled.append((entry, src_path))
 
     lines = ["# PS5 Nexus Pack - Starter autoload.txt", "# Place ps5_autoloader/ on USB root or /data/ps5_autoloader/", ""]
     for entry, _ in bundled:
@@ -266,19 +230,28 @@ def build_nexus_pack(payloads):
         else:
             lines.append("# " + fname)
     pack_path = os.path.join(PAYLOADS_DIR, PACK_NAME)
-    with zipfile.ZipFile(pack_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for entry, src_path in bundled:
-            zf.write(src_path, f"ps5_autoloader/{entry['filename']}")
-        zf.writestr("ps5_autoloader/autoload.txt", "\n".join(lines).rstrip() + "\n")
-    print(f"Built {pack_path} ({len(bundled)} essential payloads + autoload.txt).")
+    temporary = pack_path + ".part"
+    try:
+        with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            for entry, src_path in bundled:
+                zf.write(src_path, f"ps5_autoloader/{entry['filename']}")
+            zf.writestr("ps5_autoloader/autoload.txt", "\n".join(lines).rstrip() + "\n")
+        os.replace(temporary, pack_path)
+    finally:
+        if os.path.exists(temporary):
+            os.remove(temporary)
+    print(f"Built {pack_path} ({len(bundled)} verified essential payloads + autoload.txt).")
 
 
 def update_payloads(target_name=None):
     os.makedirs(PAYLOADS_DIR, exist_ok=True)
     if not os.path.exists(JSON_FILE):
         print(f"Error: {JSON_FILE} not found.")
-        return
+        raise FileNotFoundError(JSON_FILE)
     payloads = load_catalog()
+
+    if target_name and not any(item.get("name") == target_name for item in payloads):
+        raise ValueError(f"Unknown payload name: {target_name}")
 
     mirror_assets = get_mirror_assets()
 
@@ -495,6 +468,8 @@ def update_payloads(target_name=None):
     payloads.sort(key=lambda x: x.get("last_update", ""), reverse=True)
     payloads = [reorder_item(p) for p in payloads]
     
+    # A failed pack must stop the workflow before catalog publication.
+    build_nexus_pack(payloads)
     save_catalog(payloads)
     
     if updated:
@@ -503,9 +478,7 @@ def update_payloads(target_name=None):
         print(f"\nSorted {JSON_FILE} (no new files downloaded).")
         
     update_readme()
-    if not target_name:
-        build_nexus_pack(payloads)
-        cleanup_and_record_stats()
+    # Keep older release assets available for existing cached catalogs.
 
 if __name__ == "__main__":
     target = sys.argv[1] if len(sys.argv) > 1 else None
