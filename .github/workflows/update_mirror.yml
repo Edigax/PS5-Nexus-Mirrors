@@ -35,7 +35,7 @@ jobs:
       - name: Run Catalog Unit Tests
         run: python3 -m unittest discover -s tests
 
-      - name: Sync Curated Payloads & Build ps5-nexus-mirrors-pack-v1.0.0.zip
+      - name: Sync Curated Payloads & Build ps5-nexus-mirrors-pack-v1.0.1.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PAYLOAD_NAME: ${{ inputs.payload }}
@@ -46,15 +46,21 @@ jobs:
             python3 update_payloads.py
           fi
 
-      - name: Publish to ps5-nexus-mirrors-v1.0.0 Release
+      - name: Publish to ps5-nexus-mirrors-v1.0.1 Pre-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="ps5-nexus-mirrors-v1.0.0"
-          # Preserve previous releases, tags, and older payload assets.
+          TAG="ps5-nexus-mirrors-v1.0.1"
+          NOTES=$(cat <<'EOF'
+          > **Beta / Pre-release Warning:** PS5 Nexus Mirrors is in Beta / Pre-release. Running jailbreak payloads on PS5 may cause system instability, unexpected reboots, or kernel panics.
 
+          Curated essential PS5 payloads & `ps5-nexus-mirrors-pack-v1.0.1.zip` (`nexus_autoloader/`).
+          EOF
+          )
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --title "$TAG" --notes "Curated essential PS5 payloads & ps5-nexus-mirrors-pack-v1.0.0.zip."
+            gh release create "$TAG" --prerelease --title "$TAG" --notes "$NOTES"
+          else
+            gh release edit "$TAG" --prerelease --title "$TAG" --notes "$NOTES"
           fi
 
           if [ -d "payloads" ] && [ "$(ls -A payloads)" ]; then
@@ -63,6 +69,12 @@ jobs:
           else
             echo "No payload assets generated."
           fi
+
+          for old_tag in $(gh release list --limit 50 --json tagName --jq '.[].tagName'); do
+            if [ "$old_tag" != "$TAG" ]; then
+              gh release delete "$old_tag" --yes --cleanup-tag || true
+            fi
+          done
 
       - name: Commit & Push Updated Catalog Metadata
         run: |

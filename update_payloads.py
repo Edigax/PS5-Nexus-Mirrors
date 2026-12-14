@@ -13,8 +13,8 @@ from datetime import datetime
 
 JSON_FILE = "payloads.json"
 PAYLOADS_DIR = "payloads"
-BASE_URL = "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0"
-PACK_NAME = "ps5-nexus-mirrors-pack-v1.0.0.zip"
+BASE_URL = "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1"
+PACK_NAME = "ps5-nexus-mirrors-pack-v1.0.1.zip"
 PACK_CORE_IDS = ("kstuff-ng", "shadowmountplus", "ftpsrv", "websrv", "ps5debug-ng")
 STATS_FILE = "download_stats.json"
 
@@ -143,11 +143,14 @@ def update_readme():
   <img src="assets/icon.svg" width="84" alt="PS5 Nexus Mirrors Logo" />
 </p>
 
-Curated, verified essential PS5 payloads feed for **PS5 Nexus** (`PS5-Nexus-Manager`, `PS5-Nexus-Loader`, and **`ps5-nexus-mirrors-pack-v1.0.0.zip`**). Focused strictly on core stability with rapid release syncing and zero bloat.
+> [!WARNING]
+> **Beta / Pre-release Notice:** This project is in **Beta**. Jailbreak payloads interact directly with low-level PS5 kernel and system services and may cause **system instability, unexpected reboots, or kernel panics**.
 
-## Starter Bundle (`ps5-nexus-mirrors-pack-v1.0.0.zip`)
+Curated, verified essential PS5 payloads feed for **PS5 Nexus** (`PS5-Nexus-Manager`, `PS5-Nexus-Loader`, and **`ps5-nexus-mirrors-pack-v1.0.1.zip`**). Focused strictly on core stability with rapid release syncing and zero bloat.
 
-Download [`ps5-nexus-mirrors-pack-v1.0.0.zip`](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5-nexus-mirrors-pack-v1.0.0.zip) from the [`ps5-nexus-mirrors-v1.0.0` release](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/tag/ps5-nexus-mirrors-v1.0.0) and extract `ps5_autoloader/` to USB (`/mnt/usb0/ps5_autoloader/`) or `/data/ps5_autoloader/`.
+## Starter Bundle (`ps5-nexus-mirrors-pack-v1.0.1.zip`)
+
+Download [`ps5-nexus-mirrors-pack-v1.0.1.zip`](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/ps5-nexus-mirrors-pack-v1.0.1.zip) from the [`ps5-nexus-mirrors-v1.0.1` pre-release](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/tag/ps5-nexus-mirrors-v1.0.1) and extract `nexus_autoloader/` to USB (`/mnt/usb0/nexus_autoloader/`) or `/data/nexus_autoloader/`.
 
 ## Available Essential Payloads
 
@@ -187,7 +190,7 @@ def get_mirror_assets():
     owner = "Edigax"
     repo = "PS5-Nexus-Mirrors"
     try:
-        cmd = ["gh", "api", f"repos/{owner}/{repo}/releases/tags/ps5-nexus-mirrors-v1.0.0"]
+        cmd = ["gh", "api", f"repos/{owner}/{repo}/releases/tags/ps5-nexus-mirrors-v1.0.1"]
         result = subprocess.run(cmd, capture_output=True, text=True)
         if result.returncode == 0:
             release_info = json.loads(result.stdout)
@@ -221,7 +224,7 @@ def build_nexus_pack(payloads):
             raise ValueError(f"Starter-pack checksum mismatch: {pid}")
         bundled.append((entry, src_path))
 
-    lines = ["# PS5 Nexus Pack - Starter autoload.txt", "# Place ps5_autoloader/ on USB root or /data/ps5_autoloader/", ""]
+    lines = ["# PS5 Nexus Pack - Starter autoload.txt", "# Place nexus_autoloader/ on USB root or /data/nexus_autoloader/", ""]
     for entry, _ in bundled:
         fname = entry["filename"]
         if entry.get("id") in ("kstuff-ng", "shadowmountplus", "ftpsrv"):
@@ -234,8 +237,8 @@ def build_nexus_pack(payloads):
     try:
         with zipfile.ZipFile(temporary, "w", compression=zipfile.ZIP_DEFLATED) as zf:
             for entry, src_path in bundled:
-                zf.write(src_path, f"ps5_autoloader/{entry['filename']}")
-            zf.writestr("ps5_autoloader/autoload.txt", "\n".join(lines).rstrip() + "\n")
+                zf.write(src_path, f"nexus_autoloader/{entry['filename']}")
+            zf.writestr("nexus_autoloader/autoload.txt", "\n".join(lines).rstrip() + "\n")
         os.replace(temporary, pack_path)
     finally:
         if os.path.exists(temporary):

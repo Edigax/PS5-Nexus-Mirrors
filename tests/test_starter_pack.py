@@ -27,7 +27,7 @@ class StarterPackTests(unittest.TestCase):
         mirror.build_nexus_pack(self.entries)
         with zipfile.ZipFile(Path('payloads', mirror.PACK_NAME)) as z:
             self.assertEqual(len(z.namelist()), len(mirror.PACK_CORE_IDS) + 1)
-            config = z.read('ps5_autoloader/autoload.txt').decode()
+            config = z.read('nexus_autoloader/autoload.txt').decode()
             self.assertIn('\nkstuff-ng.elf\n!1000\n', config)
             self.assertIn('# websrv.elf', config)
     def test_unchanged_missing_assets_are_downloaded(self):

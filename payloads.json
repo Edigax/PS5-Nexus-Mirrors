@@ -2,7 +2,7 @@
   {
     "name": "ps5upload",
     "filename": "ps5upload_v13.1.37.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5upload_v13.1.37.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/ps5upload_v13.1.37.elf",
     "source": "https://github.com/phantomptr/ps5upload/releases",
     "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v13.1.37/ps5upload-13.1.37.elf",
     "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
@@ -15,7 +15,7 @@
   {
     "name": "onionHEN",
     "filename": "onionHEN_v1.0.0-beta7.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/onionHEN_v1.0.0-beta7.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/onionHEN_v1.0.0-beta7.elf",
     "source": "https://github.com/aydencharles/onionHEN/releases",
     "source_direct": "https://github.com/aydencharles/onionHEN/releases/download/v1.0.0-beta7/OnionHEN.elf",
     "description": "A homebrew enabler and Toolbox for jailbroken PS5 consoles, built on etaHEN",
@@ -28,7 +28,7 @@
   {
     "name": "ps5-web-file-manager",
     "filename": "ps5-web-file-manager_v1.16.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5-web-file-manager_v1.16.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/ps5-web-file-manager_v1.16.elf",
     "source": "https://github.com/owendswang/ps5-web-file-manager/releases",
     "source_direct": "https://github.com/owendswang/ps5-web-file-manager/releases/download/v1.16/web-file-mgr-v1.16.elf",
     "description": "A file manager for PS5 with a web UI",
@@ -41,7 +41,7 @@
   {
     "name": "kstuff-ng",
     "filename": "kstuff-ng_v1.04.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/kstuff-ng_v1.04.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/kstuff-ng_v1.04.elf",
     "source": "https://github.com/EchoStretch/kstuff-ng/releases",
     "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.04/kstuff.elf",
     "description": "Next-generation kstuff with FPKG support (FW 1.00-13.60)",
@@ -54,7 +54,7 @@
   {
     "name": "garlic-savemgr",
     "filename": "garlic-savemgr_v2.0.4.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/garlic-savemgr_v2.0.4.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/garlic-savemgr_v2.0.4.elf",
     "source": "https://github.com/earthonion/garlic-savemgr/releases",
     "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.4/garlic-savemgr.elf",
     "description": "PS5 save decrypt/encrypt/browse with embedded web UI.",
@@ -67,7 +67,7 @@
   {
     "name": "ps5debug-NG",
     "filename": "ps5debug-NG_1.3.3.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5debug-NG_1.3.3.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/ps5debug-NG_1.3.3.elf",
     "source": "https://github.com/Pharaoh2k/ps5debug-NG/releases",
     "source_direct": "https://github.com/Pharaoh2k/ps5debug-NG/releases/download/1.3.3/ps5debug-NG_v1.3.3.elf",
     "description": "PS5 debugger payload - userland TCP wire-protocol server hosted inside SceShellCore.",
@@ -80,7 +80,7 @@
   {
     "name": "elfldr",
     "filename": "elfldr_v0.28.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/elfldr_v0.28.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/elfldr_v0.28.elf",
     "source": "https://github.com/ps5-payload-dev/elfldr/releases",
     "source_direct": "https://github.com/ps5-payload-dev/elfldr/releases/download/v0.28/elfldr-ps5.elf",
     "description": "An ELF loader for jailbroken PS5s that accepts payloads on port 9021",
@@ -93,7 +93,7 @@
   {
     "name": "ftpsrv",
     "filename": "ftpsrv_v0.22.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ftpsrv_v0.22.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/ftpsrv_v0.22.elf",
     "source": "https://github.com/ps5-payload-dev/ftpsrv/releases",
     "source_direct": "https://github.com/ps5-payload-dev/ftpsrv/releases/download/v0.22/ftpsrv-ps5.elf",
     "description": "A simple FTP server that accepts connections on port 2121",
@@ -106,7 +106,7 @@
   {
     "name": "ShadowMountPlus",
     "filename": "ShadowMountPlus_1.7beta12.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ShadowMountPlus_1.7beta12.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/ShadowMountPlus_1.7beta12.elf",
     "source": "https://github.com/drakmor/ShadowMountPlus/releases",
     "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta12/ShadowMountPlus_1.7beta12.zip",
     "extract_file": "shadowmountplus.elf",
@@ -120,7 +120,7 @@
   {
     "name": "PKG-Manager",
     "filename": "PKG-Manager_v1.5.1.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/PKG-Manager_v1.5.1.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/PKG-Manager_v1.5.1.elf",
     "source": "https://github.com/itsPLK/ps5-pkg-manager/releases",
     "source_direct": "https://github.com/itsPLK/ps5-pkg-manager/releases/download/v1.5.1/pkg-manager_v1.5.1.elf",
     "description": "Browse and install PKGs from USB, disc, or SMB shares directly on your PS5",
@@ -133,7 +133,7 @@
   {
     "name": "ps5-app-dumper",
     "filename": "ps5-app-dumper_v2.10.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5-app-dumper_v2.10.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/ps5-app-dumper_v2.10.elf",
     "source": "https://github.com/EchoStretch/ps5-app-dumper/releases",
     "source_direct": "https://github.com/EchoStretch/ps5-app-dumper/releases/download/v2.10/ps5-app-dumper_v2.10.elf",
     "description": "A small utility to dump PS5 application files from the console's pfsmnt to a connected USB storage device.",
@@ -146,7 +146,7 @@
   {
     "name": "kstuff-lite",
     "filename": "kstuff-lite_v1.11.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/kstuff-lite_v1.11.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/kstuff-lite_v1.11.elf",
     "source": "https://github.com/EchoStretch/kstuff-lite/releases",
     "source_direct": "https://github.com/EchoStretch/kstuff-lite/releases/download/v1.11/kstuff.elf",
     "description": "Lite version of kstuff",
@@ -159,7 +159,7 @@
   {
     "name": "websrv",
     "filename": "websrv_v0.34.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/websrv_v0.34.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/websrv_v0.34.elf",
     "source": "https://github.com/ps5-payload-dev/websrv/releases",
     "source_direct": "https://github.com/ps5-payload-dev/websrv/releases/download/v0.34/websrv-ps5.elf",
     "description": "A simple web server that accepts connections on port 8080",
@@ -172,7 +172,7 @@
   {
     "name": "klogsrv",
     "filename": "klogsrv_v0.9.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/klogsrv_v0.9.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/klogsrv_v0.9.elf",
     "source": "https://github.com/ps5-payload-dev/klogsrv/releases",
     "source_direct": "https://github.com/ps5-payload-dev/klogsrv/releases/download/v0.9/klogsrv-ps5.elf",
     "description": "A simple socket server that redirects /dev/klog to sockets connected on port 3232",
@@ -185,7 +185,7 @@
   {
     "name": "etaHEN",
     "filename": "etaHEN_2.5B.bin",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/etaHEN_2.5B.bin",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/etaHEN_2.5B.bin",
     "source": "https://github.com/etaHEN/etaHEN/releases",
     "source_direct": "https://github.com/etaHEN/etaHEN/releases/download/2.5B/etaHEN-2.5B.bin",
     "description": "AIO HEN payload",
