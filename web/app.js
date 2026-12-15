@@ -635,9 +635,9 @@
 
     try {
       var results = await Promise.all([
-        fetch("./payloads_v2.json").then(function (r) { return r.json(); }),
-        fetch("./packs.json").then(function (r) { return r.json(); }),
-        fetch("./icons.json").then(function (r) { return r.json(); }).catch(function () { return { icons: {} }; })
+        fetch("./payloads_v2.json", { cache: "no-store" }).then(function (r) { return r.json(); }),
+        fetch("./packs.json", { cache: "no-store" }).then(function (r) { return r.json(); }),
+        fetch("./icons.json", { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return { icons: {} }; })
       ]);
       state.payloads = (results[0] && results[0].payloads) || [];
       state.payloads.forEach(function (p) { state.byId[p.id] = p; });
