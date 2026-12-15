@@ -35,7 +35,7 @@ jobs:
       - name: Run Catalog Unit Tests
         run: python3 -m unittest discover -s tests
 
-      - name: Sync Curated Payloads & Build ps5-nexus-mirrors-pack-v1.0.1.zip
+      - name: Sync Curated Payloads & Build ps5-nexus-mirrors-pack-v1.0.0.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PAYLOAD_NAME: ${{ inputs.payload }}
@@ -46,21 +46,21 @@ jobs:
             python3 update_payloads.py
           fi
 
-      - name: Publish to ps5-nexus-mirrors-v1.0.1 Pre-release
+      - name: Publish to ps5-nexus-mirrors-v1.0.0 Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="ps5-nexus-mirrors-v1.0.1"
+          TAG="ps5-nexus-mirrors-v1.0.0"
           NOTES=$(cat <<'EOF'
-          > **Beta / Pre-release Warning:** PS5 Nexus Mirrors is in Beta / Pre-release. Running jailbreak payloads on PS5 may cause system instability, unexpected reboots, or kernel panics.
+          > **Testing Disclaimer:** Please test carefully on your target firmware before relying on these builds. Jailbreak payloads interact with low-level PS5 services and may cause system instability or unexpected reboots.
 
-          Curated essential PS5 payloads & `ps5-nexus-mirrors-pack-v1.0.1.zip` (`nexus_autoloader/`).
+          Offline starter pack (`ps5-nexus-mirrors-pack-v1.0.0.zip` with `nexus_autoloader/`) and verified individual payload downloads — built for a **100% offline** PS5 workflow that keeps your console safe from accidental updates. Zero integration with **PS5 Nexus Manager**.
           EOF
           )
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --prerelease --title "$TAG" --notes "$NOTES"
+            gh release create "$TAG" --title "$TAG" --notes "$NOTES"
           else
-            gh release edit "$TAG" --prerelease --title "$TAG" --notes "$NOTES"
+            gh release edit "$TAG" --prerelease=false --title "$TAG" --notes "$NOTES"
           fi
 
           if [ -d "payloads" ] && [ "$(ls -A payloads)" ]; then

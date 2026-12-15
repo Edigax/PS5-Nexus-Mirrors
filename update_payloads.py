@@ -13,8 +13,8 @@ from datetime import datetime
 
 JSON_FILE = "payloads.json"
 PAYLOADS_DIR = "payloads"
-BASE_URL = "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1"
-PACK_NAME = "ps5-nexus-mirrors-pack-v1.0.1.zip"
+BASE_URL = "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0"
+PACK_NAME = "ps5-nexus-mirrors-pack-v1.0.0.zip"
 PACK_CORE_IDS = ("kstuff-ng", "shadowmountplus", "ftpsrv", "websrv", "ps5debug-ng")
 STATS_FILE = "download_stats.json"
 
@@ -137,30 +137,23 @@ def update_readme():
     table_content = "\n".join(table_rows)
     readme_path = "README.md"
     
-    template = f"""# PS5 Nexus Mirrors
-
+    template = f"""<p align="center">
+  <img src="./assets/icon.svg" width="128" alt="PS5 Nexus Mirrors" />
+</p>
+<h1 align="center">PS5 Nexus Mirrors</h1>
 <p align="center">
-  <img src="assets/icon.svg" width="84" alt="PS5 Nexus Mirrors Logo" />
+  Standalone 100% offline payload download catalog and starter pack for PS5 homebrew &mdash; keeping your console disconnected and safe from accidental updates.<br>
+  Created by <b><a href="https://github.com/Edigax">Edigax</a></b>.
 </p>
 
 > [!WARNING]
-> **Beta / Pre-release Notice:** This project is in **Beta**. Jailbreak payloads interact directly with low-level PS5 kernel and system services and may cause **system instability, unexpected reboots, or kernel panics**.
+> **Testing Disclaimer:** Please test carefully before relying on new builds. Jailbreak payloads interact with low-level PS5 services and may cause system instability or unexpected reboots.
 
-Curated, verified essential PS5 payloads feed for **PS5 Nexus** (`PS5-Nexus-Manager`, `PS5-Nexus-Loader`, and **`ps5-nexus-mirrors-pack-v1.0.1.zip`**). Focused strictly on core stability with rapid release syncing and zero bloat.
-
-## Starter Bundle (`ps5-nexus-mirrors-pack-v1.0.1.zip`)
-
-Download [`ps5-nexus-mirrors-pack-v1.0.1.zip`](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.1/ps5-nexus-mirrors-pack-v1.0.1.zip) from the [`ps5-nexus-mirrors-v1.0.1` pre-release](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/tag/ps5-nexus-mirrors-v1.0.1) and extract `nexus_autoloader/` to USB (`/mnt/usb0/nexus_autoloader/`) or `/data/nexus_autoloader/`.
-
-## Available Essential Payloads
+Curated offline PS5 payload downloads (`**ps5-nexus-mirrors-pack-v1.0.0.zip**`) and verified individual ELF/BIN assets for USB or `/data/nexus_autoloader/` setup. Completely independent from **PS5 Nexus Manager** (zero online manager integration).
 
 <!-- PAYLOADS_START -->
 {table_content}
 <!-- PAYLOADS_END -->
-
-## Support & Suggestions
-
-Please open an issue in [Issues](https://github.com/Edigax/PS5-Nexus-Mirrors/issues/new) to report any broken payload release or suggest an essential addition.
 """
 
     if not os.path.exists(readme_path):
@@ -190,7 +183,7 @@ def get_mirror_assets():
     owner = "Edigax"
     repo = "PS5-Nexus-Mirrors"
     try:
-        cmd = ["gh", "api", f"repos/{owner}/{repo}/releases/tags/ps5-nexus-mirrors-v1.0.1"]
+        cmd = ["gh", "api", f"repos/{owner}/{repo}/releases/tags/ps5-nexus-mirrors-v1.0.0"]
         result = subprocess.run(cmd, capture_output=True, text=True)
         if result.returncode == 0:
             release_info = json.loads(result.stdout)
