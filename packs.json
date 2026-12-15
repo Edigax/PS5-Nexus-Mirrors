@@ -11,6 +11,12 @@
       "label": "FTP Server",
       "description": "FTP daemons bind port 2121; load only one in autoload.txt.",
       "ids": ["ftpsrv", "zftpd", "ftpsrv-drakmor"]
+    },
+    {
+      "id": "backport_mounter",
+      "label": "ShadowMountPlus / BackPork",
+      "description": "ShadowMountPlus already includes BackPork built in; do not autoload both together.",
+      "ids": ["shadowmountplus", "backpork"]
     }
   ],
   "packs": [
@@ -18,17 +24,15 @@
       "id": "base",
       "tier": "Pack 1",
       "name": "Base Pack",
-      "tagline": "Bare-minimum core to mount and play PS5 games and backports offline.",
+      "tagline": "Bare-minimum core (kstuff-ng + ShadowMountPlus, which already includes BackPork) to run PS5 games offline.",
       "standalone_zip": "ps5-nexus-base.zip",
       "autoloader_zip": "ps5-nexus-base-autoloader.zip",
       "payload_ids": [
         "kstuff-ng",
-        "backpork",
         "shadowmountplus"
       ],
       "autoload": [
         { "id": "kstuff-ng", "delay_ms": 2000 },
-        { "id": "backpork", "delay_ms": 1000 },
         { "id": "shadowmountplus", "delay_ms": 1000 }
       ]
     },
@@ -41,7 +45,6 @@
       "autoloader_zip": "ps5-nexus-essentials-autoloader.zip",
       "payload_ids": [
         "kstuff-ng",
-        "backpork",
         "shadowmountplus",
         "ftpsrv",
         "websrv",
@@ -51,7 +54,6 @@
       ],
       "autoload": [
         { "id": "kstuff-ng", "delay_ms": 2000 },
-        { "id": "backpork", "delay_ms": 1000 },
         { "id": "shadowmountplus", "delay_ms": 1000 },
         { "id": "ftpsrv", "delay_ms": 500 },
         { "id": "websrv", "delay_ms": 500 }
@@ -66,7 +68,6 @@
       "autoloader_zip": "ps5-nexus-gamer-autoloader.zip",
       "payload_ids": [
         "kstuff-ng",
-        "backpork",
         "shadowmountplus",
         "ftpsrv",
         "websrv",
@@ -84,7 +85,6 @@
       ],
       "autoload": [
         { "id": "kstuff-ng", "delay_ms": 2000 },
-        { "id": "backpork", "delay_ms": 1000 },
         { "id": "shadowmountplus", "delay_ms": 1000 },
         { "id": "ftpsrv", "delay_ms": 500 },
         { "id": "websrv", "delay_ms": 500 },
@@ -104,7 +104,6 @@
       "autoloader_zip": "ps5-nexus-creator-autoloader.zip",
       "payload_ids": [
         "kstuff-ng",
-        "backpork",
         "shadowmountplus",
         "ftpsrv",
         "websrv",
@@ -130,7 +129,6 @@
       ],
       "autoload": [
         { "id": "kstuff-ng", "delay_ms": 2000 },
-        { "id": "backpork", "delay_ms": 1000 },
         { "id": "shadowmountplus", "delay_ms": 1000 },
         { "id": "ftpsrv", "delay_ms": 500 },
         { "id": "websrv", "delay_ms": 500 },
@@ -154,7 +152,6 @@
       "autoloader_zip": "ps5-nexus-developer-autoloader.zip",
       "payload_ids": [
         "kstuff-ng",
-        "backpork",
         "shadowmountplus",
         "ftpsrv",
         "websrv",
@@ -191,7 +188,6 @@
       ],
       "autoload": [
         { "id": "kstuff-ng", "delay_ms": 2000 },
-        { "id": "backpork", "delay_ms": 1000 },
         { "id": "shadowmountplus", "delay_ms": 1000 },
         { "id": "ftpsrv", "delay_ms": 500 },
         { "id": "websrv", "delay_ms": 500 },
@@ -217,12 +213,11 @@
       "id": "hen",
       "tier": "Alternative Core",
       "name": "HEN Pack",
-      "tagline": "Standalone etaHEN + BackPork + ShadowMountPlus (with alternate HENs commented out).",
+      "tagline": "Standalone etaHEN + ShadowMountPlus (with alternate HENs commented out).",
       "standalone_zip": "ps5-nexus-hen.zip",
       "autoloader_zip": "ps5-nexus-hen-autoloader.zip",
       "payload_ids": [
         "etahen",
-        "backpork",
         "shadowmountplus",
         "onionhen",
         "lapy-jb-daemon",
@@ -230,7 +225,6 @@
       ],
       "autoload": [
         { "id": "etahen", "delay_ms": 2000 },
-        { "id": "backpork", "delay_ms": 1000 },
         { "id": "shadowmountplus", "delay_ms": 1000 }
       ]
     },
@@ -243,7 +237,6 @@
       "autoloader_zip": null,
       "payload_ids": [
         "kstuff-ng",
-        "backpork",
         "shadowmountplus",
         "ftpsrv",
         "websrv",
@@ -280,7 +273,8 @@
         "etahen",
         "onionhen",
         "lapy-jb-daemon",
-        "kstuff-lite"
+        "kstuff-lite",
+        "backpork"
       ],
       "autoload": []
     }
