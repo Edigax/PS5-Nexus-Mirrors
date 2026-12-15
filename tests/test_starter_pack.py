@@ -89,5 +89,67 @@ class StarterPackTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 mirror.update_payloads('not-a-payload')
 
+
+class MultiPackTests(unittest.TestCase):
+    REPO = Path(__file__).resolve().parent.parent
+
+    def test_real_packs_and_catalog_have_no_missing_or_conflicting_autoload_ids(self):
+        packs_cfg = mirror.load_packs_config(str(self.REPO / 'packs.json'))
+        catalog = mirror.load_catalog() if (Path.cwd() / 'payloads_v2.json').exists() else None
+        if catalog is None:
+            import json
+            catalog = json.loads((self.REPO / 'payloads_v2.json').read_text(encoding='utf-8'))['payloads']
+        by_id = {p['id']: p for p in catalog}
+        conflict_groups = packs_cfg['conflict_groups']
+
+        for pk in packs_cfg['packs']:
+            for pid in pk['payload_ids']:
+                self.assertIn(pid, by_id, f"Missing {pid} in payloads_v2.json")
+            active = {a['id'] for a in pk['autoload']}
+            for aid in active:
+                self.assertIn(aid, pk['payload_ids'], f"Autoload {aid} missing from {pk['id']}")
+            for group in conflict_groups:
+                overlap = active & set(group['ids'])
+                self.assertLessEqual(len(overlap), 1, f"Conflict in pack {pk['id']}: {overlap}")
+
+    def test_build_all_packs_generates_both_standalone_and_autoloader_zips(self):
+        import json
+        packs_cfg = json.loads((self.REPO / 'packs.json').read_text(encoding='utf-8'))
+        catalog = json.loads((self.REPO / 'payloads_v2.json').read_text(encoding='utf-8'))['payloads']
+
+        with tempfile.TemporaryDirectory() as tmp:
+            prev = Path.cwd()
+            os.chdir(tmp)
+            try:
+                Path('payloads').mkdir()
+                fake_catalog = []
+                for p in catalog:
+                    raw = ('fixture-' + p['id']).encode()
+                    fname = p['filename']
+                    Path('payloads', fname).write_bytes(raw)
+                    copy = dict(p)
+                    copy['checksum'] = hashlib.sha256(raw).hexdigest()
+                    fake_catalog.append(copy)
+                packs_file = Path('packs.json')
+                packs_file.write_text(json.dumps(packs_cfg), encoding='utf-8')
+
+                mirror.build_all_packs(fake_catalog, str(packs_file))
+
+                for pk in packs_cfg['packs']:
+                    st_zip = Path('payloads', pk['standalone_zip'])
+                    self.assertTrue(st_zip.is_file())
+                    with zipfile.ZipFile(st_zip) as zf:
+                        self.assertEqual(len(zf.namelist()), len(pk['payload_ids']))
+                        self.assertFalse(any('/' in n for n in zf.namelist()))
+                    if pk['autoloader_zip']:
+                        al_zip = Path('payloads', pk['autoloader_zip'])
+                        self.assertTrue(al_zip.is_file())
+                        with zipfile.ZipFile(al_zip) as zf:
+                            self.assertEqual(len(zf.namelist()), len(pk['payload_ids']) + 1)
+                            cfg = zf.read('nexus_autoloader/autoload.txt').decode()
+                            self.assertIn('# PS5 Nexus ', cfg)
+            finally:
+                os.chdir(prev)
+
 if __name__ == '__main__':
     unittest.main()

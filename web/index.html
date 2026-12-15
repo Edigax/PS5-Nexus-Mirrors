@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PS5 Nexus Mirrors &mdash; Custom Pack &amp; Autoloader Builder</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="./assets/icon.svg" alt="PS5 Nexus Mirrors" class="brand-icon" />
+      <div>
+        <h1>PS5 Nexus Mirrors <span class="badge">OFFLINE PACK BUILDER</span></h1>
+        <p class="subtitle">Pick a cumulative pack or customize individual payloads &mdash; download a standalone <code>.zip</code> or ready-to-boot <code>nexus_autoloader/</code> zip right in your browser.</p>
+      </div>
+    </div>
+    <div class="top-links">
+      <a class="btn-ghost" href="https://github.com/Edigax/PS5-Nexus-Mirrors" target="_blank" rel="noopener">GitHub Repo</a>
+      <a class="btn-ghost" href="https://github.com/Edigax/PS5-Nexus-Mirrors/releases/latest" target="_blank" rel="noopener">All Releases</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Presets -->
+    <section class="card presets-card">
+      <div class="section-head">
+        <div>
+          <h2>1. Quick Pack Presets</h2>
+          <p class="muted">Cumulative tiers repeat lower packs cleanly with zero conflicting HENs so autoloader zips work out of the box.</p>
+        </div>
+        <button id="clearAllBtn" type="button" class="btn-ghost btn-sm">Clear Selection</button>
+      </div>
+      <div id="presetsGrid" class="presets-grid"></div>
+    </section>
+
+    <div class="workspace">
+      <!-- Payload Catalog -->
+      <section class="catalog-col">
+        <div class="card toolbar">
+          <div class="toolbar-row">
+            <h2>2. Customize Payloads (<span id="catalogCount">0</span>)</h2>
+            <input id="searchInput" type="search" placeholder="Filter by name or description..." aria-label="Filter payloads" />
+          </div>
+          <div id="categoryFilters" class="filter-pills"></div>
+        </div>
+
+        <div id="payloadSections" class="payload-sections"></div>
+      </section>
+
+      <!-- Builder Sidebar -->
+      <aside class="builder-col">
+        <div class="card builder-card">
+          <div class="builder-header">
+            <h2>3. Your Custom Pack</h2>
+            <div class="counts">
+              <span><b id="selectedCount">0</b> selected</span>
+              <span>&middot;</span>
+              <span><b id="autoloadCount">0</b> autoloaded</span>
+            </div>
+          </div>
+
+          <div id="conflictBox" class="conflict-box" hidden></div>
+
+          <div class="field">
+            <label for="packSlugInput">Zip Filename Prefix</label>
+            <input id="packSlugInput" type="text" value="ps5-nexus-custom" spellcheck="false" />
+          </div>
+
+          <div class="subhead">
+            <span>Autoload Queue Order</span>
+            <span class="muted">Runs sequentially at boot</span>
+          </div>
+          <div id="autoloadQueue" class="autoload-queue"></div>
+
+          <details class="preview-details" open>
+            <summary><code>nexus_autoloader/autoload.txt</code> Preview</summary>
+            <pre id="autoloadPreview" class="code-preview"></pre>
+          </details>
+
+          <div id="progressWrap" class="progress-wrap" hidden>
+            <div class="progress-label"><span id="progressText">Preparing...</span><span id="progressPct">0%</span></div>
+            <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+          </div>
+
+          <div id="statusToast" class="status-toast" hidden></div>
+
+          <div class="download-actions">
+            <button id="dlStandaloneBtn" type="button" class="btn-secondary">
+              Download Standalone Zip
+              <span class="btn-hint" id="standaloneHint">.elf / .bin files only</span>
+            </button>
+            <button id="dlAutoloaderBtn" type="button" class="btn-primary">
+              Download Autoloader Zip
+              <span class="btn-hint" id="autoloaderHint">nexus_autoloader/ + autoload.txt</span>
+            </button>
+            <button id="dlTxtBtn" type="button" class="btn-ghost btn-sm">
+              Download autoload.txt Only
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p><b>PS5 Nexus Mirrors</b> by <a href="https://github.com/Edigax">Edigax</a> &mdash; 100% offline payload pack builder &middot; Zero telemetry &middot; Credits: <b>itsPLK</b> &amp; upstream PS5 payload developers.</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

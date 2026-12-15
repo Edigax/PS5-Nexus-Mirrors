@@ -18,6 +18,8 @@ concurrency:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   update-mirror:
@@ -32,10 +34,10 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Run Catalog Unit Tests
-        run: python3 -m unittest discover -s tests
+      - name: Run Catalog & Pack Unit Tests
+        run: python3 -m unittest discover -s tests -v
 
-      - name: Sync Curated Payloads & Build ps5-nexus-mirrors-pack-v1.0.0.zip
+      - name: Sync Curated Payloads & Build Standalone + Autoloader Packs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PAYLOAD_NAME: ${{ inputs.payload }}
@@ -54,7 +56,9 @@ jobs:
           NOTES=$(cat <<'EOF'
           > **Testing Disclaimer:** Please test carefully on your target firmware before relying on these builds. Jailbreak payloads interact with low-level PS5 services and may cause system instability or unexpected reboots.
 
-          Offline starter pack (`ps5-nexus-mirrors-pack-v1.0.0.zip` with `nexus_autoloader/`) and verified individual payload downloads — built for a **100% offline** PS5 workflow that keeps your console safe from accidental updates. Zero integration with **PS5 Nexus Manager**.
+          Cumulative **PS5 Nexus Mirrors** payload packs (**Base**, **Essentials**, **Gamer**, **Creator**, **Developer**, **HEN**, and **All Payloads**) — each available as a **Standalone Zip** (`.elf`/`.bin` only) and an **Autoloader Zip** (`nexus_autoloader/` + conflict-free `autoload.txt`), plus the online **Custom Pack Builder**: <https://edigax.github.io/PS5-Nexus-Mirrors/>
+
+          Built for a **100% offline** PS5 workflow that keeps your console safe from accidental firmware updates. Zero integration with **PS5 Nexus Manager**.
           EOF
           )
           if ! gh release view "$TAG" >/dev/null 2>&1; then
@@ -64,7 +68,7 @@ jobs:
           fi
 
           if [ -d "payloads" ] && [ "$(ls -A payloads)" ]; then
-            echo "Uploading mirrored assets..."
+            echo "Uploading mirrored assets and packs..."
             gh release upload "$TAG" payloads/* --clobber
           else
             echo "No payload assets generated."
@@ -80,5 +84,37 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add payloads.json payloads_v2.json icons.json README.md download_stats.json
+          git add payloads.json payloads_v2.json icons.json packs.json README.md download_stats.json
           git diff --cached --quiet || (git commit -m "chore: sync nexus catalog metadata" && git push)
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Stage GitHub Pages Custom Pack Builder
+        run: |
+          rm -rf pages_dist
+          mkdir -p pages_dist/payloads pages_dist/assets
+          cp web/index.html web/style.css web/app.js pages_dist/
+          cp assets/icon.svg pages_dist/assets/
+          cp payloads_v2.json icons.json packs.json pages_dist/
+          touch pages_dist/.nojekyll
+          find payloads -maxdepth 1 -type f \( -name '*.elf' -o -name '*.bin' \) -exec cp {} pages_dist/payloads/ \;
+          ls -lh pages_dist/payloads | head -n 45
+
+      - name: Upload GitHub Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages_dist
+
+  deploy-pages:
+    needs: update-mirror
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Custom Pack Builder to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
