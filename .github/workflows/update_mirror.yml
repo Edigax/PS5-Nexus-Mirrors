@@ -25,6 +25,8 @@ jobs:
   update-mirror:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    outputs:
+      pages_ready: ${{ steps.stage_pages.outputs.ready }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -88,12 +90,20 @@ jobs:
           git diff --cached --quiet || (git commit -m "chore: sync nexus catalog metadata" && git push)
 
       - name: Configure GitHub Pages
+        id: pages
+        continue-on-error: true
         uses: actions/configure-pages@v5
         with:
           enablement: true
 
       - name: Stage GitHub Pages Custom Pack Builder
+        id: stage_pages
         run: |
+          if [ "${{ steps.pages.outcome }}" != "success" ]; then
+            echo "::notice::GitHub Pages is not enabled yet. Enable Settings -> Pages -> Source: GitHub Actions to publish the Custom Pack Builder at https://edigax.github.io/PS5-Nexus-Mirrors/."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           rm -rf pages_dist
           mkdir -p pages_dist/payloads pages_dist/assets
           cp web/index.html web/style.css web/app.js pages_dist/
@@ -102,14 +112,17 @@ jobs:
           touch pages_dist/.nojekyll
           find payloads -maxdepth 1 -type f \( -name '*.elf' -o -name '*.bin' \) -exec cp {} pages_dist/payloads/ \;
           ls -lh pages_dist/payloads | head -n 45
+          echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Upload GitHub Pages Artifact
+        if: steps.stage_pages.outputs.ready == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: pages_dist
 
   deploy-pages:
     needs: update-mirror
+    if: needs.update-mirror.outputs.pages_ready == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
