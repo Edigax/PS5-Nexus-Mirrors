@@ -1,5 +1,31 @@
 [
   {
+    "name": "kstuff-ng",
+    "filename": "kstuff-ng_v1.05.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/kstuff-ng_v1.05.elf",
+    "source": "https://github.com/EchoStretch/kstuff-ng/releases",
+    "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.05/kstuff.elf",
+    "description": "Next-generation kstuff with FPKG support (FW 1.00-13.60)",
+    "last_update": "2026-12-16",
+    "version": "v1.05",
+    "category": "System & Jailbreak",
+    "checksum": "9eaf97eb17fe570ae8d30d553ff4b980252304ee06826070a5c565245e20bdcf",
+    "icon_key": "bfb17e40ad9e638c1eaae93bc8d9a336dab35fd51eaeb7251f122e0b1fd53f8b"
+  },
+  {
+    "name": "PrefBar",
+    "filename": "PrefBar_v0.4.0.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/PrefBar_v0.4.0.elf",
+    "source": "https://github.com/X1NONs/PrefBar/releases",
+    "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.4.0/Prefbar_V0.4.0.elf",
+    "description": "On-screen performance overlay: FPS, CPU/GPU, temperatures, fan, memory",
+    "last_update": "2026-12-16",
+    "version": "v0.4.0",
+    "category": "Monitoring & Debugging",
+    "checksum": "908113b94f2411b258e691b66094ab8e5678021f998f459a5f24498285a4efd4",
+    "icon_key": "ce6f33eff9c54e5dbf7cd2955d2dc48b2f772666f04e07a73ed010244bb7c36a"
+  },
+  {
     "name": "ps5upload",
     "filename": "ps5upload_v13.1.38.elf",
     "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5upload_v13.1.38.elf",
@@ -104,19 +130,6 @@
     "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65"
   },
   {
-    "name": "kstuff-ng",
-    "filename": "kstuff-ng_v1.04.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/kstuff-ng_v1.04.elf",
-    "source": "https://github.com/EchoStretch/kstuff-ng/releases",
-    "source_direct": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.04/kstuff.elf",
-    "description": "Next-generation kstuff with FPKG support (FW 1.00-13.60)",
-    "last_update": "2026-12-04",
-    "version": "v1.04",
-    "category": "System & Jailbreak",
-    "checksum": "e026e08c000faba8a9efc22e37380f689f4978133ed2bfaff7f2f7d863bb0d00",
-    "icon_key": "bfb17e40ad9e638c1eaae93bc8d9a336dab35fd51eaeb7251f122e0b1fd53f8b"
-  },
-  {
     "name": "garlic-savemgr",
     "filename": "garlic-savemgr_v2.0.4.elf",
     "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/garlic-savemgr_v2.0.4.elf",
@@ -181,19 +194,6 @@
     "category": "Networking & Servers",
     "checksum": "833adfc1f2274c63a0a1f60a274427ef6f1bc97d2077d13cbc8b91e62f0da6bf",
     "icon_key": "bd943d614d5d000c34a8bd4e1c00df0bbb9881907accaabe58aab384711abb6c"
-  },
-  {
-    "name": "PrefBar",
-    "filename": "PrefBar_v0.3.1.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/PrefBar_v0.3.1.elf",
-    "source": "https://github.com/X1NONs/PrefBar/releases",
-    "source_direct": "https://github.com/X1NONs/PrefBar/releases/download/v0.3.1/Prefbar_V0.3.1.elf",
-    "description": "On-screen performance overlay: FPS, CPU/GPU, temperatures, fan, memory",
-    "last_update": "2026-11-24",
-    "version": "v0.3.1",
-    "category": "Monitoring & Debugging",
-    "checksum": "b876836d4597e28e519ae6bc80df0eeceefde2e8648491c66d4983a779dff134",
-    "icon_key": "ce6f33eff9c54e5dbf7cd2955d2dc48b2f772666f04e07a73ed010244bb7c36a"
   },
   {
     "name": "elfldr",
