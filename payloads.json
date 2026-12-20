@@ -39,6 +39,19 @@
     "icon_key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed"
   },
   {
+    "name": "BFpilot",
+    "filename": "BFpilot_v0.5.0.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/BFpilot_v0.5.0.elf",
+    "source": "https://github.com/ItsBlurf/BFpilot/releases",
+    "source_direct": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.0/bfpilot.elf",
+    "description": "Lightweight PS5 file manager, browser based",
+    "last_update": "2026-12-19",
+    "version": "v0.5.0",
+    "category": "Files & Saves",
+    "checksum": "a27b950bc3465f998bc83ab63770be5441327a19f2c4f9b0e93188f3a7920bfd",
+    "icon_key": "a70cf8ec24e00969dc832395bd378be25ae43e54e3537450e3b599da68ad74a4"
+  },
+  {
     "name": "onionHEN",
     "filename": "onionHEN_v1.0.0-beta9.elf",
     "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/onionHEN_v1.0.0-beta9.elf",
@@ -404,19 +417,6 @@
     "category": "Loaders",
     "checksum": "9fc48733077145d1d204a4c9cdb879baaab1e711a604dd73af0dd4a807d6bc49",
     "icon_key": "b3d73d513d62b4d6c880873e46cbea07b977c9bc03295c7e3a31e091fda7a8f7"
-  },
-  {
-    "name": "BFpilot",
-    "filename": "BFpilot_v0.4.4.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/BFpilot_v0.4.4.elf",
-    "source": "https://github.com/ItsBlurf/BFpilot/releases",
-    "source_direct": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.4.4/bfpilot.elf",
-    "description": "Lightweight PS5 file manager, browser based",
-    "last_update": "2026-08-11",
-    "version": "v0.4.4",
-    "category": "Files & Saves",
-    "checksum": "5a8237630260026ad054d71fbbe661e433ac9ffa2cb4eea2785769c1eb7ee1c1",
-    "icon_key": "a70cf8ec24e00969dc832395bd378be25ae43e54e3537450e3b599da68ad74a4"
   },
   {
     "name": "nanoDNS",
