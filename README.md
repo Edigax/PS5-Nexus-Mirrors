@@ -66,7 +66,7 @@ Or open the [**Custom Pack &amp; Autoloader Builder**](https://edigax.github.io/
 <!-- PAYLOADS_START -->
 | Payload | Version | Description | Last Updated | Source | Download |
 | --- | --- | --- | --- | --- | --- |
-| **ps5upload** | `v13.1.49` | Fast, reliable transfers from your computer to your PS5 (requires PC app) | `2026-12-20` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5upload_v13.1.49.elf) |
+| **ps5upload** | `v13.1.50` | Fast, reliable transfers from your computer to your PS5 (requires PC app) | `2026-12-21` | [Source](https://github.com/phantomptr/ps5upload/releases) | [Download](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5upload_v13.1.50.elf) |
 | **ps5-dump-forge** | `v0.7.0` | A toolkit for working with PS5 game dumps | `2026-12-19` | [Source](https://github.com/quer3q/ps5-dump-forge/releases) | [Download](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5-dump-forge_v0.7.0.elf) |
 | **garlic-savemgr** | `v2.0.8` | PS5 save decrypt/encrypt/browse with embedded web UI. | `2026-12-19` | [Source](https://github.com/earthonion/garlic-savemgr/releases) | [Download](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/garlic-savemgr_v2.0.8.elf) |
 | **BFpilot** | `v0.5.0` | Lightweight PS5 file manager, browser based | `2026-12-19` | [Source](https://github.com/ItsBlurf/BFpilot/releases) | [Download](https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/BFpilot_v0.5.0.elf) |
