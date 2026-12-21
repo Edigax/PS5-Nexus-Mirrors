@@ -31,6 +31,20 @@
       "icon_key": "9c0353458e7f31df4fe6c588f15dbac7df982893b87cf9f84b472487e61a4576"
     },
     {
+      "id": "bfpilot",
+      "name": "BFpilot",
+      "filename": "BFpilot_v0.5.1.elf",
+      "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/BFpilot_v0.5.1.elf",
+      "source": "https://github.com/ItsBlurf/BFpilot/releases",
+      "source_direct": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.1/bfpilot.elf",
+      "description": "Lightweight PS5 file manager, browser based",
+      "last_update": "2026-12-21",
+      "version": "v0.5.1",
+      "category": "Files & Saves",
+      "checksum": "5056adf7ee1a1d3b8d46aefec8ba660e63616b2ce6d9cae8fb5dceaca40a3b56",
+      "icon_key": "a70cf8ec24e00969dc832395bd378be25ae43e54e3537450e3b599da68ad74a4"
+    },
+    {
       "id": "ps5-dump-forge",
       "name": "ps5-dump-forge",
       "filename": "ps5-dump-forge_v0.7.0.elf",
@@ -57,20 +71,6 @@
       "category": "Files & Saves",
       "checksum": "136da378b5660e8c5a5a6702e45234adb386a88827a6911c43d77bdc5e981ded",
       "icon_key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed"
-    },
-    {
-      "id": "bfpilot",
-      "name": "BFpilot",
-      "filename": "BFpilot_v0.5.0.elf",
-      "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/BFpilot_v0.5.0.elf",
-      "source": "https://github.com/ItsBlurf/BFpilot/releases",
-      "source_direct": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.0/bfpilot.elf",
-      "description": "Lightweight PS5 file manager, browser based",
-      "last_update": "2026-12-19",
-      "version": "v0.5.0",
-      "category": "Files & Saves",
-      "checksum": "a27b950bc3465f998bc83ab63770be5441327a19f2c4f9b0e93188f3a7920bfd",
-      "icon_key": "a70cf8ec24e00969dc832395bd378be25ae43e54e3537450e3b599da68ad74a4"
     },
     {
       "id": "kstuff-ng",
