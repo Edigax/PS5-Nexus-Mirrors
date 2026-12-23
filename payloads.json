@@ -26,6 +26,33 @@
     "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261"
   },
   {
+    "name": "ShadowMountPlus",
+    "filename": "ShadowMountPlus_1.17beta13b.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ShadowMountPlus_1.17beta13b.elf",
+    "source": "https://github.com/drakmor/ShadowMountPlus/releases",
+    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.17beta13b/ShadowMountPlus_1.17beta13b.zip",
+    "extract_file": "shadowmountplus.elf",
+    "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
+    "last_update": "2026-12-23",
+    "version": "1.17beta13b",
+    "category": "Games",
+    "checksum": "ae28a25402ffa3d11edf0de835aab052d2514ac7b1a4b0a50c38ddb853b5986e",
+    "icon_key": "2d83b692b57d424d0165cad9be37d9e0abe47a17dca0d7c6b9c05c30c4a0ab90"
+  },
+  {
+    "name": "WelcomeHubActivator",
+    "filename": "WelcomeHubActivator_v1.3.0.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/WelcomeHubActivator_v1.3.0.elf",
+    "source": "https://github.com/ghost1372/WelcomeHubActivator/releases",
+    "source_direct": "https://github.com/ghost1372/WelcomeHubActivator/releases/download/v1.3.0/WelcomeHubActivator-v1.3.0.elf",
+    "description": "A PS5 ELF payload that enables the Welcome Hub.",
+    "last_update": "2026-12-23",
+    "version": "v1.3.0",
+    "category": "Utilities & Tools",
+    "checksum": "fbceae7042add89f3432dccf1a715fd03dd0cda89fd9c7fb838b8cb6b6d62107",
+    "icon_key": "c056a87a3134ccd14cecb017514c0cfe39d75b66518bd1f22e4309f427ef6d8e"
+  },
+  {
     "name": "ps5-web-file-manager",
     "filename": "ps5-web-file-manager_v1.18.elf",
     "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5-web-file-manager_v1.18.elf",
@@ -288,20 +315,6 @@
     "icon_key": "66ffd9e4a0164b333abd978c82c82eaf0c2081b6f17f618a10e3499384f50a97"
   },
   {
-    "name": "ShadowMountPlus",
-    "filename": "ShadowMountPlus_1.7beta12.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ShadowMountPlus_1.7beta12.elf",
-    "source": "https://github.com/drakmor/ShadowMountPlus/releases",
-    "source_direct": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta12/ShadowMountPlus_1.7beta12.zip",
-    "extract_file": "shadowmountplus.elf",
-    "description": "A fully automated, background 'Auto-Mounter' payload for Jailbroken PlayStation 5 consoles.",
-    "last_update": "2026-11-08",
-    "version": "1.7beta12",
-    "category": "Games",
-    "checksum": "8755172ec9bef1bff5453ea75606e0caf7c41b5963f94f5a1087e7e8c6d9b1bd",
-    "icon_key": "2d83b692b57d424d0165cad9be37d9e0abe47a17dca0d7c6b9c05c30c4a0ab90"
-  },
-  {
     "name": "CheatRunner",
     "filename": "CheatRunner_v0.18.1.elf",
     "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/CheatRunner_v0.18.1.elf",
@@ -326,19 +339,6 @@
     "category": "Networking & Servers",
     "checksum": "577ae81e1e6214d74934b7de39a19bd515f30bf76cb0958233092b5d6dfa8dff",
     "icon_key": "6625b3ac7758d58db0a59eb72c12909b0555c05d3fa59630b89fb1448f455c43"
-  },
-  {
-    "name": "WelcomeHubActivator",
-    "filename": "WelcomeHubActivator_v1.2.0.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/WelcomeHubActivator_v1.2.0.elf",
-    "source": "https://github.com/ghost1372/WelcomeHubActivator/releases",
-    "source_direct": "https://github.com/ghost1372/WelcomeHubActivator/releases/download/v1.2.0/WelcomeHubActivator-v1.2.0.elf",
-    "description": "A PS5 ELF payload that enables the Welcome Hub.",
-    "last_update": "2026-10-23",
-    "version": "v1.2.0",
-    "category": "Utilities & Tools",
-    "checksum": "f989cc412ef782a01f394fe80cf8fc237970884ba90ce4fe4baac165c0b5a2a6",
-    "icon_key": "c056a87a3134ccd14cecb017514c0cfe39d75b66518bd1f22e4309f427ef6d8e"
   },
   {
     "name": "ps5-homeassistant",
