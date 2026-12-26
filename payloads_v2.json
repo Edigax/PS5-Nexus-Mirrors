@@ -20,29 +20,29 @@
     {
       "id": "pswloader",
       "name": "PSWloader",
-      "filename": "PSWloader_v1.4.2.elf",
-      "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/PSWloader_v1.4.2.elf",
+      "filename": "PSWloader_v1.4.21.elf",
+      "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/PSWloader_v1.4.21.elf",
       "source": "https://github.com/mr-Native/PSWloader/releases",
-      "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.2/PSWloader.elf",
+      "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.21/PSWloader.elf",
       "description": "Boots a custom UEFI to run Windows 11 natively on PS5",
       "last_update": "2026-12-26",
-      "version": "v1.4.2",
+      "version": "v1.4.21",
       "category": "Loaders",
-      "checksum": "2769ffdbc174538449909019febe6882cabbcd72880028e797659a0ada123ae6",
+      "checksum": "75a22556aa0b1820f8b7c930ba12b6809b701b0e37e63d7c2ea0d072496e2708",
       "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65"
     },
     {
       "id": "ps5upload",
       "name": "ps5upload",
-      "filename": "ps5upload_v14.0.9.elf",
-      "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5upload_v14.0.9.elf",
+      "filename": "ps5upload_v14.0.10.elf",
+      "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5upload_v14.0.10.elf",
       "source": "https://github.com/phantomptr/ps5upload/releases",
-      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.9/ps5upload-14.0.9.elf",
+      "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.10/ps5upload-14.0.10.elf",
       "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
       "last_update": "2026-12-26",
-      "version": "v14.0.9",
+      "version": "v14.0.10",
       "category": "Networking & Servers",
-      "checksum": "ecb9af6a035af2d54e524414cc2bb322d3089ec7ff27c51da8a03f59f5430714",
+      "checksum": "9d3048c8c164bdda3e18fc3e1d776f8ed5da17512f422fa9e91d1ab6f71ec08b",
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {
@@ -72,6 +72,20 @@
       "category": "Utilities & Tools",
       "checksum": "27424ca517d3fa3de37cb54a38e1df406198b0b2b39b5d4be4c23860cc7f6720",
       "icon_key": "c056a87a3134ccd14cecb017514c0cfe39d75b66518bd1f22e4309f427ef6d8e"
+    },
+    {
+      "id": "bfpilot",
+      "name": "BFpilot",
+      "filename": "BFpilot_v0.5.2.elf",
+      "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/BFpilot_v0.5.2.elf",
+      "source": "https://github.com/ItsBlurf/BFpilot/releases",
+      "source_direct": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.2/bfpilot.elf",
+      "description": "Lightweight PS5 file manager, browser based",
+      "last_update": "2026-12-26",
+      "version": "v0.5.2",
+      "category": "Files & Saves",
+      "checksum": "de742a41ce2ead97e3648345e77fcffe9860aeb9b28e6cd1102eabd5513058cf",
+      "icon_key": "a70cf8ec24e00969dc832395bd378be25ae43e54e3537450e3b599da68ad74a4"
     },
     {
       "id": "garlic-savemgr",
@@ -185,20 +199,6 @@
       "category": "System & Jailbreak",
       "checksum": "5da49a32c9b555e075834224e10ef788bf6b8fb0978ddb7dac501795b2b0f44b",
       "icon_key": "9c0353458e7f31df4fe6c588f15dbac7df982893b87cf9f84b472487e61a4576"
-    },
-    {
-      "id": "bfpilot",
-      "name": "BFpilot",
-      "filename": "BFpilot_v0.5.1.elf",
-      "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/BFpilot_v0.5.1.elf",
-      "source": "https://github.com/ItsBlurf/BFpilot/releases",
-      "source_direct": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.1/bfpilot.elf",
-      "description": "Lightweight PS5 file manager, browser based",
-      "last_update": "2026-12-21",
-      "version": "v0.5.1",
-      "category": "Files & Saves",
-      "checksum": "5056adf7ee1a1d3b8d46aefec8ba660e63616b2ce6d9cae8fb5dceaca40a3b56",
-      "icon_key": "a70cf8ec24e00969dc832395bd378be25ae43e54e3537450e3b599da68ad74a4"
     },
     {
       "id": "kstuff-ng",
