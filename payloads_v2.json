@@ -45,6 +45,20 @@
       "icon_key": "b3d73d513d62b4d6c880873e46cbea07b977c9bc03295c7e3a31e091fda7a8f7"
     },
     {
+      "id": "pkg-manager",
+      "name": "PKG-Manager",
+      "filename": "PKG-Manager_v1.5.2.elf",
+      "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/PKG-Manager_v1.5.2.elf",
+      "source": "https://github.com/itsPLK/ps5-pkg-manager/releases",
+      "source_direct": "https://github.com/itsPLK/ps5-pkg-manager/releases/download/v1.5.2/pkg-manager_v1.5.2.elf",
+      "description": "Browse and install PKGs from USB, disc, or SMB shares directly on your PS5",
+      "last_update": "2026-12-28",
+      "version": "v1.5.2",
+      "category": "Games",
+      "checksum": "ca0917b574e5ddf9bfc9569e4bbda982486bcb143dd3a0574daa859b555e67d4",
+      "icon_key": "cf00f6f4c5d15c190c59cce408f0eae1da80b0f8bd5a3a1cdc28be9a7aacd2db"
+    },
+    {
       "id": "cheatrunner",
       "name": "CheatRunner",
       "filename": "CheatRunner_v0.18.2.elf",
@@ -424,20 +438,6 @@
       "category": "Monitoring & Debugging",
       "checksum": "4716f2e9f13bce2f914b1603ec37b175a6e2505c02201037c5f36bbbfbddb6c2",
       "icon_key": "6625b3ac7758d58db0a59eb72c12909b0555c05d3fa59630b89fb1448f455c43"
-    },
-    {
-      "id": "pkg-manager",
-      "name": "PKG-Manager",
-      "filename": "PKG-Manager_v1.5.1.elf",
-      "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/PKG-Manager_v1.5.1.elf",
-      "source": "https://github.com/itsPLK/ps5-pkg-manager/releases",
-      "source_direct": "https://github.com/itsPLK/ps5-pkg-manager/releases/download/v1.5.1/pkg-manager_v1.5.1.elf",
-      "description": "Browse and install PKGs from USB, disc, or SMB shares directly on your PS5",
-      "last_update": "2026-10-10",
-      "version": "v1.5.1",
-      "category": "Games",
-      "checksum": "82e3548edcc41419b644482cccaef65689334fc0315dc20247f48b90bf182dca",
-      "icon_key": "cf00f6f4c5d15c190c59cce408f0eae1da80b0f8bd5a3a1cdc28be9a7aacd2db"
     },
     {
       "id": "ps5-app-dumper",
