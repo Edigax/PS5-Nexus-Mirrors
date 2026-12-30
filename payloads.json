@@ -1,15 +1,15 @@
 [
   {
     "name": "ps5upload",
-    "filename": "ps5upload_v14.0.15.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5upload_v14.0.15.elf",
+    "filename": "ps5upload_v14.0.17.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5upload_v14.0.17.elf",
     "source": "https://github.com/phantomptr/ps5upload/releases",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.15/ps5upload-14.0.15.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.17/ps5upload-14.0.17.elf",
     "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
     "last_update": "2026-12-29",
-    "version": "v14.0.15",
+    "version": "v14.0.17",
     "category": "Networking & Servers",
-    "checksum": "2a550b9f2e798525a274ae69b7d5d6712d7688ff3fa2bcf2d84b14b83502ad0f",
+    "checksum": "820fba26c23a44b8e7983f9f82b63ea180c23d7c75f8d80ed0b37a2203034efd",
     "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
   },
   {
@@ -24,6 +24,32 @@
     "category": "System & Jailbreak",
     "checksum": "a88f144b6b4b9c034ed54589be2193dcfa05c913f7391f5071ed78d5b5c36b67",
     "icon_key": "9c0353458e7f31df4fe6c588f15dbac7df982893b87cf9f84b472487e61a4576"
+  },
+  {
+    "name": "NeoEnabler",
+    "filename": "NeoEnabler_v0.9.0.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/NeoEnabler_v0.9.0.elf",
+    "source": "https://github.com/gasb07/NeoEnabler/releases",
+    "source_direct": "https://github.com/gasb07/NeoEnabler/releases/download/v0.9.0/neo-manager.elf",
+    "description": "Allows PS4 games with no PS4 Support to receive patches via illusionyy's ps-patch-system that can unlock higher resolutions",
+    "last_update": "2026-12-29",
+    "version": "v0.9.0",
+    "category": "Games",
+    "checksum": "08b313ebe5a0a74d65780c36e07c988d3d25b1069bba8f1addbfb2ea8a90bb63",
+    "icon_key": "faacbcbeedaf4e72af5398f611d4d5ff788dfddf8d4080b500492e6cf55cc35d"
+  },
+  {
+    "name": "ps4mount",
+    "filename": "ps4mount_v0.8.1.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps4mount_v0.8.1.elf",
+    "source": "https://github.com/gasb07/ps4mount/releases",
+    "source_direct": "https://github.com/gasb07/ps4mount/releases/download/v0.8.1/ps4mount.elf",
+    "description": "Play PS4 fake PKGs on a jailbroken PS5 straight from a USB drive, without installing them.",
+    "last_update": "2026-12-29",
+    "version": "v0.8.1",
+    "category": "Games",
+    "checksum": "0d7bc2af52deb711caaa9bbb8eccfa882acdf72650e224d8b04be4b61ab18bed",
+    "icon_key": "de625d7674459fd12f00e334b2f97dcc10eca0667e4b349b67dc5882050889a8"
   },
   {
     "name": "garlic-savemgr",
@@ -102,19 +128,6 @@
     "category": "Games",
     "checksum": "a68ceb3d5f9774c907e95bea5aff601c6c438669f9ebcdf4a7f7ddb1c1e914c8",
     "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261"
-  },
-  {
-    "name": "NeoEnabler",
-    "filename": "NeoEnabler_v0.8.1.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/NeoEnabler_v0.8.1.elf",
-    "source": "https://github.com/gasb07/NeoEnabler/releases",
-    "source_direct": "https://github.com/gasb07/NeoEnabler/releases/download/v0.8.1/neo-manager.elf",
-    "description": "Allows PS4 games with no PS4 Support to receive patches via illusionyy's ps-patch-system that can unlock higher resolutions",
-    "last_update": "2026-12-27",
-    "version": "v0.8.1",
-    "category": "Games",
-    "checksum": "51d4f76f591fc20866bb400f94518cf1cb09ef2f4f95fb69c96ad864c021be3d",
-    "icon_key": "faacbcbeedaf4e72af5398f611d4d5ff788dfddf8d4080b500492e6cf55cc35d"
   },
   {
     "name": "zftpd",
@@ -338,19 +351,6 @@
     "category": "Networking & Servers",
     "checksum": "80147c2c50c68911dd69015785d1096778deefff605b22128a80e5da3213a3f5",
     "icon_key": "a034c5341fb8048dbf310ddf93e3bd0d43223c73594898807e30d44f043682f3"
-  },
-  {
-    "name": "ps4mount",
-    "filename": "ps4mount_v0.8.0.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps4mount_v0.8.0.elf",
-    "source": "https://github.com/gasb07/ps4mount/releases",
-    "source_direct": "https://github.com/gasb07/ps4mount/releases/download/v0.8.0/ps4mount.elf",
-    "description": "Play PS4 fake PKGs on a jailbroken PS5 straight from a USB drive, without installing them.",
-    "last_update": "2026-11-13",
-    "version": "v0.8.0",
-    "category": "Games",
-    "checksum": "2f7d548cdb5c2beba631299fa9f1e5c18cca65c648443f9f36ffab9940a6a5ac",
-    "icon_key": "de625d7674459fd12f00e334b2f97dcc10eca0667e4b349b67dc5882050889a8"
   },
   {
     "name": "LiveShell",
