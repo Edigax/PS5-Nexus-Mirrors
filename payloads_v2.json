@@ -17,6 +17,20 @@
       "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
     },
     {
+      "id": "pswloader",
+      "name": "PSWloader",
+      "filename": "PSWloader_v1.4.4.elf",
+      "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/PSWloader_v1.4.4.elf",
+      "source": "https://github.com/mr-Native/PSWloader/releases",
+      "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.4/PSWloader.elf",
+      "description": "Boots a custom UEFI to run Windows 11 natively on PS5",
+      "last_update": "2026-12-31",
+      "version": "v1.4.4",
+      "category": "Loaders",
+      "checksum": "86d89ba5c9e125020a0dc596cd27b4ad00f05a6ceac1ae2c8bf54f33808471e2",
+      "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65"
+    },
+    {
       "id": "zftpd",
       "name": "zftpd",
       "filename": "zftpd_v1.9.0.elf",
@@ -184,20 +198,6 @@
       "category": "Games",
       "checksum": "a68ceb3d5f9774c907e95bea5aff601c6c438669f9ebcdf4a7f7ddb1c1e914c8",
       "icon_key": "5ab5a0df9580b7ed460face021e302fe2c4496183699aeffc891232046288261"
-    },
-    {
-      "id": "pswloader",
-      "name": "PSWloader",
-      "filename": "PSWloader_v1.4.22.elf",
-      "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/PSWloader_v1.4.22.elf",
-      "source": "https://github.com/mr-Native/PSWloader/releases",
-      "source_direct": "https://github.com/mr-Native/PSWloader/releases/download/v1.4.22/PSWloader.elf",
-      "description": "Boots a custom UEFI to run Windows 11 natively on PS5",
-      "last_update": "2026-12-26",
-      "version": "v1.4.22",
-      "category": "Loaders",
-      "checksum": "c42aed850f0d9af3c0dfb6fd0c4dd814d8f2018b55a68548a18f6df4301e334f",
-      "icon_key": "332eb4f66315c3a1c74c98dac1ee0ca91783d4afb61854f2d0c83f107f2d0f65"
     },
     {
       "id": "prefbar",
