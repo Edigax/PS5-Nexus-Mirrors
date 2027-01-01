@@ -1,16 +1,29 @@
 [
   {
     "name": "ps5upload",
-    "filename": "ps5upload_v14.0.22.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5upload_v14.0.22.elf",
+    "filename": "ps5upload_v14.0.23.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/ps5upload_v14.0.23.elf",
     "source": "https://github.com/phantomptr/ps5upload/releases",
-    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.22/ps5upload-14.0.22.elf",
+    "source_direct": "https://github.com/phantomptr/ps5upload/releases/download/v14.0.23/ps5upload-14.0.23.elf",
     "description": "Fast, reliable transfers from your computer to your PS5 (requires PC app)",
-    "last_update": "2026-12-31",
-    "version": "v14.0.22",
+    "last_update": "2027-01-01",
+    "version": "v14.0.23",
     "category": "Networking & Servers",
-    "checksum": "f86e3c8f85964f105003bba343457b43890cb2ed99760a65c52ebf49049a49cb",
+    "checksum": "2cc487c0492fe9c7d3a7ec2a248316f24e576c56d82c7159fcd8e1c21bcf0fae",
     "icon_key": "8659496467090d2a8b6c7b1a6887702cc15d5b1be3ca05aee99f2b7c382244b0"
+  },
+  {
+    "name": "garlic-savemgr",
+    "filename": "garlic-savemgr_v2.0.19.elf",
+    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/garlic-savemgr_v2.0.19.elf",
+    "source": "https://github.com/earthonion/garlic-savemgr/releases",
+    "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.19/garlic-savemgr.elf",
+    "description": "PS5 save decrypt/encrypt/browse with embedded web UI.",
+    "last_update": "2027-01-01",
+    "version": "v2.0.19",
+    "category": "Files & Saves",
+    "checksum": "dd6d5a9c75001e3dee21295b26be4ebe753fc8a77fafcffb8ed308a552e617df",
+    "icon_key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed"
   },
   {
     "name": "PSWloader",
@@ -77,19 +90,6 @@
     "category": "Games",
     "checksum": "aabe30a0cbce533197b7b9fa7aef742f4faae50db445ba6def5fd1616cfc1300",
     "icon_key": "faacbcbeedaf4e72af5398f611d4d5ff788dfddf8d4080b500492e6cf55cc35d"
-  },
-  {
-    "name": "garlic-savemgr",
-    "filename": "garlic-savemgr_v2.0.16.elf",
-    "url": "https://github.com/Edigax/PS5-Nexus-Mirrors/releases/download/ps5-nexus-mirrors-v1.0.0/garlic-savemgr_v2.0.16.elf",
-    "source": "https://github.com/earthonion/garlic-savemgr/releases",
-    "source_direct": "https://github.com/earthonion/garlic-savemgr/releases/download/v2.0.16/garlic-savemgr.elf",
-    "description": "PS5 save decrypt/encrypt/browse with embedded web UI.",
-    "last_update": "2026-12-30",
-    "version": "v2.0.16",
-    "category": "Files & Saves",
-    "checksum": "de64d5e7fca2d226114f93bde49c82c81d44f5457fa943c449943ed86ced3c24",
-    "icon_key": "2cc3ca2be798749bb50ba4dc2afcb00a321542352e95087aa89b0e53c9b3e2ed"
   },
   {
     "name": "ps5-disk-space-analyzer",
